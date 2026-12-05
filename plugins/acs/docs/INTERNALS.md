@@ -12,10 +12,10 @@ component follows.
 |-------|-------|-------|
 | Marketplace manifest | `.claude-plugin/marketplace.json` (repo root) | 1 |
 | Plugin manifest | `plugins/acs/.claude-plugin/plugin.json` | 1 |
-| Skills | `plugins/acs/skills/<name>/SKILL.md` | 31 |
+| Skills | `plugins/acs/skills/<name>/SKILL.md` | 32 |
 | Subagents | `plugins/acs/agents/<skill>-<role>.md` | 43 files, all reachable. Each skill owns only the roles its own work needs, named for that work (`create-prd-surveyor`, `create-impl-plan-plan-reviewer`, `code-implementer`), and each role has a kind in `acs_lib.skills.ROLE_KINDS` — `survey`, `write` or `judge` (ADR-0109). `breakdown-ticket`, `create-pr` and `merge-pr` own none: their coordinators run the steps inline. There is no declaration to keep level with the tree: `acs_lib.skills.skill_agents()` reads the roles from the file names |
-| Hooks | `plugins/acs/hooks/hooks.json` + `hooks/scripts/` | dispatcher + 21 pre + 21 post |
-| Helper CLIs | `hooks/scripts/{acs,citation_check,clarify,codeowners,front_matter_check,handoff,mermaid_lint,migrate_workspace,new-ticket,plan-approval,pr-conventions,prd_conformance_check,prd_feature_check,record-external,release_notes,roadmap_check,setup_wizard,structure_lint}.py` (the `hooks/scripts/*.py` files with a `__main__` entry point, excluding the dispatcher + 21 pre + 21 post hooks counted in the row above; the `acs_lib/` package, `claude_code_adapter.py`, `markdown_headings.py`, `consistency_findings.py`, the three `release_notes_*` siblings MAR-531 split out and the `acs_cli.py` / `acs_commands.py` / `acs_state_commands.py` siblings split out of `acs.py` are importable libraries with no CLI entry point and are excluded; `skill-start.py`, `pipeline-step.py` and `validate_xml.py` are gone with the surfaces they served — `acs step start`, the run ledger's single writer, and the XML message contract — and `statusline.py`, `subagent-statusline.py` and `cost_sampler.py` went with the status line (ADR 0103), and `metrics_aggregate.py`, `metrics_render.py`, their siblings and `usage_reader.py` with the usage dashboards (ADR 0104); the count is derived from disk by `HelperCliInventoryTest`, so it stays right on its own; this list is the prose that has to be kept level with it) | 18 |
+| Hooks | `plugins/acs/hooks/hooks.json` + `hooks/scripts/` | dispatcher + 22 pre + 22 post |
+| Helper CLIs | `hooks/scripts/{acs,brainstorm_check,citation_check,clarify,codeowners,front_matter_check,handoff,mermaid_lint,migrate_workspace,new-ticket,plan-approval,pr-conventions,prd_conformance_check,prd_feature_check,record-external,release_notes,roadmap_check,setup_wizard,structure_lint}.py` (the `hooks/scripts/*.py` files with a `__main__` entry point, excluding the dispatcher + 22 pre + 22 post hooks counted in the row above; the `acs_lib/` package, `claude_code_adapter.py`, `markdown_headings.py`, `consistency_findings.py`, the three `release_notes_*` siblings MAR-531 split out and the `acs_cli.py` / `acs_commands.py` / `acs_state_commands.py` siblings split out of `acs.py` are importable libraries with no CLI entry point and are excluded; `skill-start.py`, `pipeline-step.py` and `validate_xml.py` are gone with the surfaces they served — `acs step start`, the run ledger's single writer, and the XML message contract — and `statusline.py`, `subagent-statusline.py` and `cost_sampler.py` went with the status line (ADR 0103), and `metrics_aggregate.py`, `metrics_render.py`, their siblings and `usage_reader.py` with the usage dashboards (ADR 0104); the count is derived from disk by `HelperCliInventoryTest`, so it stays right on its own; this list is the prose that has to be kept level with it) | 19 |
 | Workflow files | `plugins/acs/workflows/ship.yaml` | 1 (the default delivery pipeline; a consumer may override it at `<repo>/.acs/workflows/ship.yaml`) |
 | JSON Schemas | `plugins/acs/schemas/*.schema.json` | 13 |
 | XML schema | `the SubagentStop hook` | 1 |
@@ -515,7 +515,8 @@ copy of the writing, so no skill runs a planning pass before its writer
 that ends in questions, then a write after the answers — the jobs are two
 roles (ADR-0109): `create-prd` runs a surveyor on iteration 1 only, and its
 authors — a `hub` author, then one per feature (ADR-0142) — write from the frozen notes;
-`manage-roadmap` does the same with one author (ADR-0145). Every other skill's writer surveys
+`manage-roadmap` does the same with one author (ADR-0145), and `brainstorm` with one
+ideator per lens before its author (ADR-0152). Every other skill's writer surveys
 first and records the survey in its authoring notes. On iteration 2+ the
 judge's findings feed straight into the next write role's `<context>`, and
 the writer authors the remediation. `/acs:create-impl-plan`'s `planner` is the
@@ -778,7 +779,7 @@ one-line label naming what the run covered — **Scope** for the
 configuration utilities (`setup`, `update`) and for `set-doc-status`, **Run** for the
 two run-oriented ones (`test`, `release`), whose subject is an execution
 rather than a scope. The ticketless document skills — the audits,
-`create-prd`, `manage-roadmap` and `create-architecture` (ADR-0127) — put their scope or mode in
+`brainstorm`, `create-prd`, `manage-roadmap` and `create-architecture` (ADR-0127) — put their scope or mode in
 the heading's place and keep the **Ticket** label, reading `none — …`. `/acs:handoff receive` additionally puts the `continue_with` command in **Next**. No other label
 substitution is sanctioned; per-skill Results/Next content is fixed in each
 SKILL.md's "Completion report" section.
@@ -843,6 +844,7 @@ every other key below is persisted verbatim from the result document:
 
 | Skill | Required `states` keys on success |
 |-------|-----------------------------------|
+| brainstorm | `brainstorm` `{path, mode, shortlist: [ids]}`, `files: [...]` (the brief at `<prd_dir>/brainstorms/<slug>.md`, unversioned and left uncommitted — ADR-0152) |
 | create-prd | `prd` `{path}`, `files: [...]` (the hub and the feature PRDs, left uncommitted for `/acs:create-pr`) |
 | manage-roadmap | `roadmap` `{path, mode}`, `files: [...]` (`roadmap.md` when written, left uncommitted; a `status` run lists it only when the derived status changed it — ADR-0145) |
 | create-architecture | `architecture` `{path, hld:[...]}`, `files: [...]` (every HLD path written, left uncommitted) |
@@ -935,7 +937,7 @@ in the language the kernel is written in.
 
 ## Subagents
 
-43 agent files named `<skill>-<role>` in `plugins/acs/agents/`, 43 reachable —
+46 agent files named `<skill>-<role>` in `plugins/acs/agents/`, 46 reachable —
 every one of them: the files on disk are exactly the roles the naming
 convention makes reachable (`acs_lib.skills.unreachable_agents` is empty).
 There is no generic planner / executor / verifier set. Each skill owns only
@@ -956,6 +958,7 @@ setting.
 | Skill | Subagents (kind) |
 |---|---|
 | `analyze-requirements` | `analyst` (write — a `requirements` survey lane, a `synthesis` pass, then a `draft` pass after the user's answers) · `impact-analyst` (survey — one per code area, on the `executor` tier) · `impact-reviewer` (judge); the loop is run by a controller, `acs.py analysis` (ADR-0114) |
+| `brainstorm` | `ideator` (survey — one per lens, `users`, `solutions`, `technical`, `risks` by default) · `author` (write) · `reviewer` (judge — two slices beside `brainstorm_check.py`, ADR-0152) |
 | `create-prd` | `surveyor` (survey) · `author` (write) · `reviewer` (judge) |
 | `manage-roadmap` | `surveyor` (survey) · `author` (write) · `reviewer` (judge); its `status` mode spawns none (ADR-0145) |
 | `create-architecture` | `architect` (write) · `gap-analyst` (survey — one per survey area, spawned beside the survey only when `hld/` already holds documents; ADR-0122) · `reviewer` (judge) |

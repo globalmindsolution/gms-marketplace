@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: brainstorm-new-topic-shortlist
+context:
+  scaffold_script: scaffold.sh

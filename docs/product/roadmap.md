@@ -58,10 +58,10 @@ Epic-level scope (retrofit; built before dogfooding began):
 
 - Marketplace + plugin skeleton (manifests, CI, release automation).
 - Deterministic layer: hooks, gates, workspace/state, locks, metrics *(removed by [ADR 0104](../architecture/adr/0104-no-usage-dashboards-no-usage-recording.md))*, helper CLIs.
-- 31 skills + 43 agent files on disk (verified `ls plugins/acs/skills` = 31,
-  `ls plugins/acs/agents` = 43; ADR-0095 added `/acs:code`'s four delivery-path
+- 32 skills + 46 agent files on disk (verified `ls plugins/acs/skills` = 32,
+  `ls plugins/acs/agents` = 46; ADR-0095 added `/acs:code`'s four delivery-path
   legs, which own no agents of their own and spawn `code`'s implementer); the
-  reflection (write → judge) protocol is active on the thirteen authoring skills,
+  reflection (write → judge) protocol is active on the fourteen authoring skills,
   each over subagents named for its own work
   (ADR-0109: e.g. `create-prd`'s and `manage-roadmap`'s surveyor, author and reviewer,
   `create-impl-plan`'s planner and plan-reviewer); no skill has a planning

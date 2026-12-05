@@ -58,6 +58,8 @@ ROLE_KINDS = {
     # design <-> code gap detection, read-only, beside a Design skill's survey (ADR-0122)
     "gap-analyst": "survey",
     "auditor": "survey",
+    # brainstorm's divergence, one per lens (ADR-0152): ideas into its notes only
+    "ideator": "survey",
     # write -- produces the deliverable
     "analyst": "write",
     "author": "write",

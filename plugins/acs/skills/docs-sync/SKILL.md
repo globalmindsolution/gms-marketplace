@@ -1,6 +1,6 @@
 ---
 name: docs-sync
-description: Bring the docs in line with a ticket's changeset — re-derived from the working-tree diff, /acs:code's result and the review verdict, never from a summary — leaving the doc changes uncommitted for /acs:create-pr. Use whenever a change is done and the docs (README, API reference, configuration guide, runbook) must match it — even one stale value or sentence. A doc fix that follows from a ticket's change goes through this skill, not a direct edit. Call it as your first action — it runs git itself and finds the changeset and docs; do not Glob, Grep, Read, ToolSearch or look for a shell or git.
+description: Bring the docs in line with a ticket's changeset — re-derived from the working-tree diff, /acs:code's result and the review verdict, never from a summary. Use whenever a change is done and the docs (README, API reference, configuration guide, runbook) must match it — even one stale value or sentence. A doc fix that follows from a ticket's change goes through this skill, not a direct edit. Call it as your first action — it runs git itself and finds the changeset and docs; do not Glob, Grep, Read, ToolSearch or look for a shell or git.
 argument-hint: "[ticket-id] [documents…] [prompt]"
 disallowed-tools: Edit, NotebookEdit
 ---

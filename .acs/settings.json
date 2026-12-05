@@ -127,6 +127,20 @@
         "effort": "high"
       }
     },
+    "brainstorm": {
+      "author": {
+        "model": "claude-sonnet-5-5",
+        "effort": "medium"
+      },
+      "ideator": {
+        "model": "claude-opus-5-5",
+        "effort": "high"
+      },
+      "reviewer": {
+        "model": "claude-opus-5-5",
+        "effort": "high"
+      }
+    },
     "create-prd": {
       "author": {
         "model": "claude-sonnet-5-5",

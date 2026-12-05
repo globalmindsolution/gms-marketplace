@@ -39,6 +39,7 @@ _RECOMMENDED = {
     "designer": (OPUS, "high"),
     "impact-analyst": (SONNET, "high"), "analyst": (SONNET, "high"),
     "gap-analyst": (SONNET, "high"), "auditor": (OPUS, "high"),
+    "ideator": (OPUS, "high"),
     # write: produced against an upstream spec, then reviewed
     "author": (SONNET, "medium"), "contract-author": (SONNET, "medium"),
     "test-designer": (SONNET, "medium"), "doc-updater": (SONNET, "medium"),

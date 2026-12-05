@@ -1,6 +1,6 @@
 # Skill Requirements
 
-Thirty-one skills in total. There is no registry file listing them: a skill is
+Thirty-two skills in total. There is no registry file listing them: a skill is
 a **directory** under `plugins/acs/skills/` holding a `SKILL.md`, and that is the
 whole of what makes it a skill (§2.4). Nothing declares what a skill reads or
 writes, or which group it belongs to, because nothing needs to: each skill
@@ -10,7 +10,10 @@ artifact is absent.
 The groups below are a reader's aid, not a structure the code knows about
 ([ADR-0129](../../architecture/adr/0129-discovery-design-development-regroup.md)):
 
-- **Discovery** — `/acs:create-prd`, `/acs:manage-roadmap` (schedules the
+- **Discovery** — `/acs:brainstorm` (ideas from several lenses and a
+  user-picked shortlist, written as a brief the PRD starts from,
+  [ADR-0152](../../architecture/adr/0152-brainstorm-before-the-prd.md)),
+  `/acs:create-prd`, `/acs:manage-roadmap` (schedules the
   PRD's features into milestones and reports their delivery,
   [ADR-0145](../../architecture/adr/0145-roadmap-is-its-own-skill.md)),
   `/acs:analyze-requirements` (run on
@@ -615,7 +618,7 @@ why ([ADR-0130](../../architecture/adr/0130-prd-versions-and-set-doc-status.md),
 
 ## Product-level delivery (no ticket)
 
-The two product-level skills run **without a ticket** and deliver **nothing
+The product-level skills run **without a ticket** and deliver **nothing
 themselves** ([ADR-0127](../../architecture/adr/0127-only-create-pr-commits.md)):
 
 - `acs step start --step <skill> --args "<arguments>"` opens a ticketless
@@ -634,6 +637,47 @@ themselves** ([ADR-0127](../../architecture/adr/0127-only-create-pr-commits.md))
 - The skill's state lives in its run's partition like any other skill
   state; locking, resume and handoff work as for any other run.
 
+## `/brainstorm` (product-level)
+
+Purpose: explore product or feature ideas BEFORE the PRD defines or changes
+them, and hand the PRD a shortlist the user chose
+([ADR-0152](../../architecture/adr/0152-brainstorm-before-the-prd.md)).
+
+- Product-level and ticketless, like `/create-prd`. Its one deliverable is a
+  **brief** at `<prd_dir>/brainstorms/<slug>.md` — the PRD's folder, found as
+  `/create-prd` finds it, else `docs/product/` once the user confirms it. The
+  brief is exploratory: **no version front matter**, never approved through
+  `/set-doc-status`, and it never writes `prd.md`, a feature PRD or
+  `roadmap.md`.
+- Modes: **new** (no brief for the topic) and **refine** (the brief exists or
+  is named: existing ideas keep their ids, new ones are added, the shortlist
+  follows the latest answers). With no topic at all it asks for one; it never
+  invents one.
+- Divergence: one `brainstorm-ideator` per **lens**, in parallel, read-only —
+  `users`, `solutions`, `technical` (what the repo makes cheap or hard) and
+  `risks` (a pre-mortem) by default, or the lenses the user names. Each names
+  its ideas `<lens>-<n>`, cites what each rests on and marks every uncited claim
+  about users, markets or competitors as an assumption.
+- Convergence: the **shortlist is the user's** — asked in one grouped
+  interaction through the clarification ledger, never picked by the
+  coordinator or an agent. An empty shortlist is a valid answer.
+- Reflection cycle (author → review, max 3 iterations): `brainstorm-author`
+  writes the brief — Problem space, Ideas (every idea by its id, merges named),
+  Shortlist (who, problem, value hypothesis, riskiest assumption, cheapest test,
+  estimated size), Open questions, Toward the PRD (per shortlisted idea a
+  proposed feature slug, goal, candidate metric and MoSCoW priority, each marked
+  `(proposed)`). `brainstorm-reviewer` judges in two slices (`ideas`,
+  `decisions`) beside the coordinator's blocking floor, `brainstorm_check.py`
+  (five sections in order, unique ids, shortlist entries real and complete,
+  one hand-off per shortlisted idea with a kebab-case slug, no idea of the notes
+  dropped, every answer anchored in the brief).
+- Hand-off: `/create-prd` finds every brief under `<prd_dir>/brainstorms/` on
+  its own and reads its shortlist as **proposals**: each shortlisted idea the
+  PRD lacks becomes a question for the user, and lands in the PRD only through
+  the recorded answer.
+- State lives in the run's partition (`steps/brainstorm/`). Delivery: none of
+  its own — the brief stays uncommitted for `/create-pr "<prompt>"`.
+
 ## `/create-prd` (product-level)
 
 Purpose: define the product — the **PRD** is the root document everything
@@ -645,6 +689,11 @@ else is verified against.
 - For a **greenfield** product: elicits the definition from the user. For
   an **existing** product: reverse-engineers a baseline PRD from the
   codebase and docs, confirming open points with the user.
+- Reads every `/brainstorm` brief under `<prd_dir>/brainstorms/` on its own
+  (or only those `$ARGUMENTS` names) as **proposals**: a shortlisted idea the
+  PRD lacks becomes a drafted feature line and a question for the user, and
+  enters the PRD only through the recorded answer; a brief is never edited
+  ([ADR-0152](../../architecture/adr/0152-brainstorm-before-the-prd.md)).
 - Produces the PRD doc set in the consumer repo wherever the repo already
   keeps its PRD — found through `CLAUDE.md` and the repo, not a setting
   ([ADR-0102](../../architecture/adr/0102-documents-are-found-not-configured.md)) — else at `docs/product/`

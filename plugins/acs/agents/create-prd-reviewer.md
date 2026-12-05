@@ -52,6 +52,9 @@ iteration="n">` element (schema: `the SubagentStop hook's message check`) with:
 4. **Prioritization discipline** — Features (prioritized) uses MoSCoW: every feature
    sits in exactly one of Must/Should/Could/Won't, in the hub only (a feature PRD
    restates no priority); the Must set is consistent with the goals and the notes.
+   A feature, goal, metric or priority drawn from a brainstorm brief (the
+   `brainstorms` constraint, ADR-0152) rests on a recorded answer, not on the
+   brief's `(proposed)` text alone, and no brief shows a diff.
 5. **Constraint consistency** — nothing in Features or NFRs contradicts
    Constraints & assumptions or the Out of scope list — a feature PRD included,
    and its own Out of scope against the hub's (e.g. an out-of-scope capability

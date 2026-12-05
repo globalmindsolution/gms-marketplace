@@ -1,6 +1,6 @@
 ---
 name: create-tech-design
-description: Write the tech design for a change — the hand-off document the team reviews and approves before implementation is planned — weighing options with trade-offs and recording the decision, affected HLD views, LLD snapshots, NFRs, risks and open questions, versioned and reviewed. Use whenever the user wants a tech design — for an epic before it is broken down, a story or task, the analyzed requirements, a prompt or documents — and no approved one exists yet, or asks for a hand-off design for team review; work the user wants built without one goes straight to /acs:code. Call it as your first action — it finds the ticket, plan and repo files itself; do not Glob, Grep, Read or look for a shell.
+description: Write the tech design for a change — the hand-off document the team reviews and approves before implementation is planned — weighing options with trade-offs and recording the decision, affected HLD views, LLD snapshots, NFRs, risks and open questions. Use whenever the user wants a tech design — for an epic before it is broken down, a story or task, the analyzed requirements, a prompt or documents — and no approved one exists yet, or asks for a hand-off design for team review; work the user wants built without one goes straight to /acs:code. Call it as your first action — it finds the ticket, plan and repo files itself; do not Glob, Grep, Read or look for a shell.
 argument-hint: "[ticket-id] [documents…] [prompt]"
 disallowed-tools: Edit, NotebookEdit
 ---

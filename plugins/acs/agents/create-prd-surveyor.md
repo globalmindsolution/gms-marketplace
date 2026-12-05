@@ -26,7 +26,7 @@ iteration="1">` element (schema: `the SubagentStop hook's message check`) with:
   docs and code the coordinator selected. READ EVERY ONE before writing a word;
 - `<constraints>` — at least `partition` (the absolute run-partition path), `prd` (the repo-relative file the
   coordinator located, or the `docs/product/` defaults when the repo has no PRD),
-  `required_sections`, `feature_required_sections`, `features_dir`, `amend_rule` — and, when you are one slice of a
+  `required_sections`, `feature_required_sections`, `features_dir`, `amend_rule`, `brainstorms` — and, when you are one slice of a
   parallel survey, `survey_area` (see When you are one slice);
 - `<context>` — `$ARGUMENTS` and any clarification answers the ledger already
   records (e.g. relayed in a /ship brief).
@@ -63,19 +63,21 @@ iteration="1">` element (schema: `the SubagentStop hook's message check`) with:
    sized so one document can hold its requirements (split a feature too big for it,
    merge fragments too small to stand alone). The hub's Features section will index
    exactly this set and one author per feature is cut from it.
-5. **Note the roadmap impact, never the roadmap** — when a `roadmap.md` sits
+5. **Read each brief the `brainstorms` constraint names as proposals, never facts**
+   (ADR-0152): `${CLAUDE_PLUGIN_ROOT}/skills/create-prd/references/brainstorms.md`.
+6. **Note the roadmap impact, never the roadmap** — when a `roadmap.md` sits
    beside the hub, record under `## Risks` each milestone a feature this run adds,
    cuts or re-prioritises affects, so the user is pointed at
    `/acs:manage-roadmap`; you outline no milestone (ADR-0145).
-6. **List open questions for the user** — only points that are genuinely ambiguous
+7. **List open questions for the user** — only points that are genuinely ambiguous
    and product-defining. Never invent product facts to avoid asking. Every open
    question goes back to the coordinator as `<questions>`; it relays them through
    the clarification ledger and hands the answers to the author.
-7. **Record the risks and the reviewer checklist** — which files the authors will
+8. **Record the risks and the reviewer checklist** — which files the authors will
    write (`<prd>`, one `features/<slug>/prd.md` per feature), known risks (e.g. amendment
    collides with unrelated edits, code evidence contradicts user notes), and the
    concrete checks the reviewer must run against the result.
-8. **Record the two corroboration sections the deterministic floor parses.**
+9. **Record the two corroboration sections the deterministic floor parses.**
    In addition to the outline above, your authoring notes carry two further sections
    whose one-line grammars `prd_conformance_check.py` parses at review time —
    never invent or omit them: `## Code evidence` (brownfield/amend only) and

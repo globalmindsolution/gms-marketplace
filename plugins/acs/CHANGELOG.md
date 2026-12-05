@@ -19,6 +19,24 @@ matching section here, and merge to `main` — the Release workflow tags
 
 ## [Unreleased]
 
+### Added
+
+- **`/acs:brainstorm` — explore ideas before the PRD** (ADR-0152). One read-only ideator per lens
+  (users, solutions, technical, risks, or the lenses you name) diverges in parallel; you pick the
+  shortlist in one grouped question; an author writes an unversioned brief at
+  `<prd_dir>/brainstorms/<slug>.md` — each shortlisted idea's who, problem, value hypothesis,
+  riskiest assumption and cheapest test, plus proposals toward the PRD — and a reviewer judges it
+  beside the new `brainstorm_check.py` floor. Ticketless; the brief stays uncommitted for
+  `/acs:create-pr`.
+
+### Changed
+
+- **`/acs:create-prd` reads brainstorm briefs on its own** (ADR-0152): its surveyor drafts a feature
+  line for each shortlisted idea the PRD lacks and asks before carrying it in; nothing from a brief
+  reaches the PRD without your recorded answer, and nobody edits a brief.
+- Eight skill descriptions lost a mechanics clause (e.g. "left uncommitted for /acs:create-pr") to
+  keep the listing under ADR-0151's budget with the new skill; the bodies still say it.
+
 ## [0.7.1] - 2026-12-05
 
 ### Changed

@@ -26,7 +26,8 @@ import claude_code_adapter as cc  # noqa: E402
 # ---------------------------------------------------------------------------
 
 # ADR-0145: manage-roadmap owns roadmap.md beside the PRD, ticketless like them.
-PRODUCT_SKILLS = ["create-prd", "manage-roadmap", "create-architecture"]
+# ADR-0152: brainstorm writes its brief before the PRD, ticketless like them.
+PRODUCT_SKILLS = ["brainstorm", "create-prd", "manage-roadmap", "create-architecture"]
 # The ticket-flow skills. The Build/Test additions (analyze-ticket,
 # create-impl-plan, create-test-docs, create-e2e-tests) join here rather than
 # in a sixth list: they are ticket-scoped like the rest, so

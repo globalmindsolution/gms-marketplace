@@ -1,6 +1,6 @@
 ---
 name: create-prd
-description: Define or amend the product PRD — vision, problem, personas, goals with measurable success metrics, prioritized features, NFRs, constraints — as a hub and one PRD per feature, left uncommitted for /acs:create-pr. Use when starting a product, onboarding acs onto an existing codebase, writing down what a product is, its problem, users and success metrics, or amending its scope or priorities — including when leadership cuts or reprioritizes a feature the PRD still lists. Milestones and release versions are /acs:manage-roadmap's. Invoke it directly — it asks the user for what it needs itself.
+description: Define or amend the product PRD — vision, problem, personas, goals with measurable success metrics, prioritized features, NFRs, constraints — as a hub and one PRD per feature. Use when starting a product, onboarding acs onto an existing codebase, writing down what a product is, its problem, users and success metrics, or amending its scope or priorities — including when leadership cuts or reprioritizes a feature the PRD still lists. Milestones and release versions are /acs:manage-roadmap's. Invoke it directly — it asks the user for what it needs itself.
 argument-hint: "[ticket-id] [documents…] [product notes | amendment request]"
 disallowed-tools: Edit, NotebookEdit
 ---
@@ -74,6 +74,11 @@ named, are all recorded in the run's `requirements.md` (`requirements.path`):
 it is surveyor and author input, named by path in their `<inputs>`. `<prd>` is the repo-relative path
 every later section uses; `<prd_dir>` is the folder holding `<prd>`, and a
 feature's PRD is `<prd_dir>/features/<slug>/prd.md`.
+
+**Brainstorm briefs (ADR-0152).** Glob `<prd_dir>/brainstorms/*.md`: any brief
+`/acs:brainstorm` left there is surveyor and author input, its shortlist read as
+proposals the user confirms, never as product facts. When one exists, read
+`${CLAUDE_PLUGIN_ROOT}/skills/create-prd/references/brainstorms.md` first.
 
 ## Resume & reconcile
 
@@ -157,6 +162,7 @@ clarification answers the ledger already records):
     <constraint name="features_dir">docs/product/features</constraint>
     <constraint name="audience_style_profile">product/business (plainer prose)</constraint>
     <constraint name="amend_rule">amendments preserve untouched sections exactly</constraint>
+    <constraint name="brainstorms">docs/product/brainstorms/wishlist.md</constraint>
   </constraints>
   <context>User notes from $ARGUMENTS; any recorded clarification answers.</context>
 </task>

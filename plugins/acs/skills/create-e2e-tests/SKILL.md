@@ -1,6 +1,6 @@
 ---
 name: create-e2e-tests
-description: Write the end-to-end suites for a ticket's e2e test cases (or the end-to-end flows its acceptance criteria describe) in the repo's configured e2e location, left uncommitted for /acs:create-pr. Use after /acs:code, before the suites are run with /acs:run-e2e-tests. Call it as your first action — it finds the ticket, plan and repo files itself; do not Glob, Grep, Read or look for a shell.
+description: Write the end-to-end suites for a ticket's e2e test cases (or the end-to-end flows its acceptance criteria describe) in the repo's configured e2e location. Use after /acs:code, before the suites are run with /acs:run-e2e-tests. Call it as your first action — it finds the ticket, plan and repo files itself; do not Glob, Grep, Read or look for a shell.
 argument-hint: "[ticket-id] [documents…] [prompt]"
 disallowed-tools: Edit, NotebookEdit
 ---

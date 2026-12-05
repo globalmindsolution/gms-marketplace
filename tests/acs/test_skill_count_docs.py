@@ -130,8 +130,8 @@ class C4CountAndListFilesTest(unittest.TestCase):
         self.assertNotIn("39 files, 33 reachable", body)
         # Nine through ADR-0125; ADR-0126's two Design skills make eleven;
         # ADR-0138's create-ticket (type authors + reviewer) makes twelve;
-        # ADR-0145's manage-roadmap makes thirteen.
-        self.assertIn("the thirteen authoring skills (%d agents" % loop_agent_count(), body)
+        # ADR-0145's manage-roadmap makes thirteen; ADR-0152's brainstorm makes fourteen.
+        self.assertIn("the fourteen authoring skills (%d agents" % loop_agent_count(), body)
         self.assertNotIn("the nine authoring skills", body)
         self.assertNotIn("twelve authoring skills (24 agents)", body)
         self.assertNotIn("twelve triad-keeping skills (36 agents)", body)
