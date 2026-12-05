@@ -19,6 +19,8 @@ matching section here, and merge to `main` — the Release workflow tags
 
 ## [Unreleased]
 
+## [0.7.1] - 2026-12-05
+
 ### Changed
 
 - **The release gate's paid routing run is five runs a case, not ten** (ADR-0150). At ten runs,
