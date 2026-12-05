@@ -21,13 +21,14 @@ The workflow is built on a **coordinator–subagents** architecture:
 
 ## Reflection pattern: write → judge
 
-The thirteen **authoring skills** MUST apply the Reflection pattern as a
+The fourteen **authoring skills** MUST apply the Reflection pattern as a
 **write → judge cycle** over their own roles, with a **different subagent
 for each role** (ADR-0109):
 
 | Skill | Survey | Write | Judge |
 |---|---|---|---|
 | analyze-requirements | `analyze-requirements-impact-analyst` | `analyze-requirements-analyst` | `analyze-requirements-impact-reviewer` |
+| brainstorm | `brainstorm-ideator` (one per lens, in parallel — ADR-0152) | `brainstorm-author` | `brainstorm-reviewer` |
 | create-prd | `create-prd-surveyor` | `create-prd-author` | `create-prd-reviewer` |
 | manage-roadmap | `manage-roadmap-surveyor` | `manage-roadmap-author` | `manage-roadmap-reviewer` (ADR-0145) |
 | create-ticket | — | ONE of `create-ticket-epic-author`, `create-ticket-story-author`, `create-ticket-task-author`, `create-ticket-bug-author` — the author for the type the coordinator chose; it writes the draft only (ADR-0138) | `create-ticket-reviewer` (at most two iterations) |
@@ -155,12 +156,13 @@ Requirements:
   one resolves to a shipped skill and a known role, so none is orphaned, and
   a skill is a DIRECTORY rather than an entry in a registry file.
 
-  **Thirteen** skills run the write → judge cycle: all **thirteen** authoring
+  **Fourteen** skills run the write → judge cycle: all **fourteen** authoring
   skills in the table above — which include the five Build/Test skills the
   skills-independence refactor added (`analyze-requirements`,
   `create-impl-plan`, `create-api-contract` — a Design skill since
   ADR-0134 — `create-test-docs`, `create-e2e-tests`). Two of them
-  (`create-prd`, `manage-roadmap`) add a surveyor, one (`analyze-requirements`) an impact
+  (`create-prd`, `manage-roadmap`) add a surveyor, one (`brainstorm`) an
+  ideator per lens (ADR-0152), one (`analyze-requirements`) an impact
   analyst per code area (ADR-0114), four (`create-architecture`,
   `create-api-contract`, `create-data-design`, `create-flows`) a gap analyst
   beside their survey over the documents they revise (ADR-0122, ADR-0126,

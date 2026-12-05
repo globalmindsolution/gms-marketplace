@@ -211,8 +211,9 @@ class TopologyDerivationTest(unittest.TestCase):
         # Nine through ADR-0125; ADR-0126 adds create-data-design and
         # create-flows, each a designer -> reviewer loop; ADR-0138 adds
         # create-ticket (one type author per run -> reviewer); ADR-0145 adds
-        # manage-roadmap (surveyor -> author -> reviewer).
-        self.assertEqual(D["n_authoring"], 13)
+        # manage-roadmap (surveyor -> author -> reviewer); ADR-0152 adds
+        # brainstorm (an ideator per lens -> author -> reviewer).
+        self.assertEqual(D["n_authoring"], 14)
         for suffix in NEW_TRIAD_SUFFIXES:
             self.assertIn(suffix, D["authoring"])
         writers_only = [s for s, roles in D["declared_roles"].items()
@@ -251,7 +252,7 @@ class InternalsTopologyTest(unittest.TestCase):
         self.assertIn("%d files" % D["n_agents"], body)
         self.assertIn("%d reachable" % D["reachable"], body)
         self.assertIn("%s skills that run a write → judge loop"
-                      % {11: "eleven", 12: "twelve", 13: "thirteen"}[D["n_pairs"]], body)
+                      % {11: "eleven", 12: "twelve", 13: "thirteen", 14: "fourteen"}[D["n_pairs"]], body)
         self.assertNotIn("executor + verifier pairs", body)
         self.assertIn("%d agent files named" % D["n_agents"], body)
 
@@ -291,7 +292,7 @@ class OverviewTopologyTest(unittest.TestCase):
         body = self._body()
         self.assertIn("%d agent files exist on disk" % D["n_agents"], body)
         self.assertIn("%d are reachable" % D["reachable"], body)
-        self.assertIn("%d for the thirteen" % D["authoring_agents"], body)
+        self.assertIn("%d for the fourteen" % D["authoring_agents"], body)
 
     def test_pair_enumeration_names_new_skills(self):
         body = self._body()
@@ -357,15 +358,15 @@ class ReflectionTopologyTest(unittest.TestCase):
         loops, the write-only skill whose judge is a separate step, and the
         review, which is judge-only (ADR-0109)."""
         body = self._body()
-        self.assertIn("**Thirteen** skills run the write → judge cycle", body)
-        self.assertIn("all **thirteen** authoring", body)
+        self.assertIn("**Fourteen** skills run the write → judge cycle", body)
+        self.assertIn("all **fourteen** authoring", body)
         self.assertIn("**One** prefix is write-only: `code`", body)
         self.assertIn("**One** prefix is judge-only: `review-code`", body)
         self.assertNotIn("triad", body)
         self.assertNotIn("executor-only", body)
         # ...and the words match the tree, not just each other.
-        self.assertEqual(D["n_pairs"], 13)
-        self.assertEqual(D["n_authoring"], 13)
+        self.assertEqual(D["n_pairs"], 14)
+        self.assertEqual(D["n_authoring"], 14)
         self.assertEqual(
             len([s for s, roles in D["declared_roles"].items() if roles == ["implementer"]]), 1)
 
@@ -395,7 +396,7 @@ class PrdTopologyTest(unittest.TestCase):
     def test_must_have_reachable_and_authoring_pairs(self):
         body = self._body()
         self.assertIn("only %d are reachable" % D["reachable"], body)
-        self.assertIn("%d agents in the thirteen authoring skills" % D["authoring_agents"], body)
+        self.assertIn("%d agents in the fourteen authoring skills" % D["authoring_agents"], body)
 
     def test_discoverability_bullet_skill_count(self):
         body = self._body()
@@ -467,21 +468,22 @@ class SkillsMdUnchangedTest(unittest.TestCase):
         `/acs:create-docs`, then 28 when ADR-0126 added
         `/acs:create-data-design` and `/acs:create-flows`, then 29 when
         ADR-0130 added the `/acs:set-doc-status` utility, then 30 when
-        ADR-0138 added the `/acs:breakdown-ticket` utility; the word is pinned
+        ADR-0138 added the `/acs:breakdown-ticket` utility, then 32 when
+        ADR-0152 added `/acs:brainstorm`; the word is pinned
         here because prose is where a count goes stale."""
         body = read(os.path.join(REPO_ROOT, "docs", "requirements", "functional", "skills.md"))
-        self.assertIn("Thirty-one skills", body)
-        self.assertEqual(D["n_skills"], 31)
+        self.assertIn("Thirty-two skills", body)
+        self.assertEqual(D["n_skills"], 32)
         for stale in ("Twenty-three skills", "Twenty-five skills", "Twenty-six skills",
                       "Twenty-seven skills", "Twenty-eight skills", "Twenty-nine skills",
-                      "Thirty skills", "Thirty-two skills"):
+                      "Thirty skills", "Thirty-one skills"):
             self.assertNotIn(stale, body)
 
     def test_authoring_list_intact(self):
         body = read(os.path.join(REPO_ROOT, "docs", "requirements", "functional", "skills.md"))
         self.assertNotIn("Nine **workflow/product skills**", body)
         self.assertNotIn("Eleven **workflow/product skills**", body)
-        self.assertIn("thirteen **authoring skills**", body)
+        self.assertIn("fourteen **authoring skills**", body)
         self.assertNotIn("nine **authoring skills**", body)
         self.assertNotIn("triad", body)
         for suffix in NEW_TRIAD_SUFFIXES:

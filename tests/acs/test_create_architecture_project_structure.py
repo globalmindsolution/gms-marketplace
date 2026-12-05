@@ -243,7 +243,9 @@ class ScopeGuardTest(unittest.TestCase):
     agent files; ADR-0138: breakdown-ticket added and create-ticket's four
     type authors and reviewer, 29->30 skills, 35->40 agent files, eleven->
     twelve authoring loops; ADR-0145: manage-roadmap added, 30->31 skills,
-    40->43 agent files, twelve->thirteen authoring loops) — these
+    40->43 agent files, twelve->thirteen authoring loops; ADR-0152:
+    brainstorm added, 31->32 skills, 43->46 agent files, thirteen->fourteen
+    authoring loops) — these
     assertions track the current epic state, not a frozen MAR-120
     snapshot."""
 
@@ -261,8 +263,8 @@ class ScopeGuardTest(unittest.TestCase):
         overview = read(os.path.join(DOCS, "architecture", "hld", "overview.md"))
         hook_flow = read(
             os.path.join(DOCS, "architecture", "lld", "acs", "flows", "hook-gated-skill-run.md"))
-        self.assertIn("thirteen authoring skills", overview)
-        self.assertIn("thirteen authoring skills", hook_flow)
+        self.assertIn("fourteen authoring skills", overview)
+        self.assertIn("fourteen authoring skills", hook_flow)
 
     def test_no_project_structure_doc_hand_authored(self):
         self.assertFalse(

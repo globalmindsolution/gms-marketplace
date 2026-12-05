@@ -93,8 +93,9 @@ Every **workflow** skill MUST:
   (ADR-0109; [reflection.md](reflection.md)): a `survey` role that reads
   and records notes and questions, a `write` role that produces the
   deliverable, a `judge` role that re-derives and judges it fresh. The
-  thirteen **authoring skills** run a write → judge Reflection cycle over
-  their own roles — `create-ticket` (one of epic-author, story-author,
+  fourteen **authoring skills** run a write → judge Reflection cycle over
+  their own roles — `brainstorm` (ideator per lens, author, reviewer,
+  [ADR-0152](../../architecture/adr/0152-brainstorm-before-the-prd.md)), `create-ticket` (one of epic-author, story-author,
   task-author or bug-author per run, then reviewer — at most two iterations,
   [ADR-0138](../../architecture/adr/0138-breakdown-ticket-and-typed-ticket-authors.md)),
   `analyze-requirements` (analyst, impact-analyst, impact-reviewer),
