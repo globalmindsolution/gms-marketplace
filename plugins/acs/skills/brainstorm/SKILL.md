@@ -1,6 +1,6 @@
 ---
 name: brainstorm
-description: Explore product or feature ideas before the PRD — ideas from several lenses and a shortlist the user picks, written as a brief /acs:create-prd reads. Use when the user wants to ideate, explore options or directions, or decide what to build before writing the PRD. Call it as your first action — it asks the user for what it needs itself.
+description: Explore product or feature ideas pre-PRD — ideas from several lenses, a shortlist the user picks, a brief /acs:create-prd reads. Use when the user wants to ideate, explore options or directions, or decide what to build before the PRD. Call it as your first action — it reads the repo and asks the user itself; do not Glob, Grep or Read first.
 argument-hint: "[documents…] [topic or problem to explore]"
 disallowed-tools: Edit, NotebookEdit
 ---

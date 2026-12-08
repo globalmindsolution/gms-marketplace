@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: brainstorm-asks-where-briefs-go
+context:
+  scaffold_script: scaffold.sh
